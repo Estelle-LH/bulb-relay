@@ -19,6 +19,75 @@ body.demo-page { font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", 
 #mailbox .when { color: #6e6e73; font-variant-numeric: tabular-nums; } #mailbox details.mine { background: #eef7ee; }
 #mailbox pre { white-space: pre-wrap; font: inherit; margin: 8px 0; } #mailbox .attach { color: #6e6e73; margin: 2px 0; }
 
+.demo-page { --card:#fff; --ink:#1d1d1f; --line:#dde3ea; --edge:#7f9fd6; --edge-hi:#2f5fb3; --open:#c47a12;
+  --open-soft:#fbf0dd; --closed:#2e8257; --closed-soft:#e1f2e8; --person:#1a2230; --g-work:#3d6fc4; --g-money:#1f8a86;
+  --g-accounts:#5a55c9; --g-tax:#8a4fb8; --g-home:#6b7d4a; --g-refunds:#c2582f; --g-subs:#b2477f; --g-unclaimed:#a87d10;
+  --g-noise:#8a94a3; }
+#tab-map-btn, .s-map, #readbar, #rows-list { display: none; }
+body.has-map #counts, body.has-map #tracked-rows { display: none; }
+body.has-map #readbar, body.has-map #rows-list { display: flex; }
+body.has-map .s-map { display: block; }
+body.has-map .demo { grid-template-columns: 300px minmax(0, 1fr); align-items: start;
+  grid-template-areas: "texts tracked" "texts steps" "map map"; }
+body.has-map .s-texts { grid-area: texts; } body.has-map .s-tracked { grid-area: tracked; }
+body.has-map .s-steps { grid-area: steps; } body.has-map .s-map { grid-area: map; }
+body.has-map .s-map .mapwrap, body.has-map #mappanel { max-width: 1040px; margin-left: auto; margin-right: auto; }
+@media (max-width: 900px) {
+  body.has-map .demo { grid-template-columns: minmax(0, 1fr); grid-template-areas: "texts" "tracked" "steps" "map"; }
+  body.has-map #tab-map-btn { display: inline-block; }
+}
+.maplegend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 auto 6px; max-width: 1040px; font-size: 12.5px;
+  color: #6e6e73; } .maplegend .ring { display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+  border: 2.2px solid; margin-right: 6px; vertical-align: -1px; } .maplegend .ring.a { border-color: var(--open); }
+.maplegend .ring.s { border-color: var(--closed); }
+.s-map h2 { display: flex; justify-content: space-between; gap: 8px; } .s-map h2 span { font-weight: 400; color: #6e6e73;
+  font-size: 13px; }
+#readbar { flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.progline { display: flex; justify-content: space-between; font-size: 13px; gap: 8px; }
+.mono { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-variant-numeric: tabular-nums; }
+.bar { height: 8px; background: #eef1f5; border-radius: 4px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--edge-hi); transition: width .4s ease; }
+.kpis { display: flex; gap: 6px; } .kpi { font-size: 13px; color: #6e6e73; border: 1px solid var(--line); border-radius: 999px;
+  padding: 2px 10px; } .kpi b { font-weight: 600; color: var(--ink); } .kpi.open b { color: var(--open); }
+.kpi.closed b { color: var(--closed); }
+#rows-list { flex-direction: column; }
+ul.rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+ul.rows li { border-bottom: 1px solid var(--line); padding-bottom: 6px; font-size: 13.5px; }
+.rowtop { display: flex; justify-content: space-between; gap: 10px; } .small { font-size: 12px; }
+.pill { font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; align-self: flex-start;
+  background: #eef1f5; } .pill.open { background: var(--open-soft); color: var(--open); }
+.pill.done { background: var(--closed-soft); color: var(--closed); }
+.mapwrap { overflow-x: auto; } #map { display: block; width: 100%; height: auto; min-width: 560px; }
+#map .lbl { font-size: 12px; font-weight: 600; fill: var(--ink); } #map .sub { font-size: 10.5px; fill: #6e6e73; }
+#map .initial { font: 700 14px -apple-system, sans-serif; fill: var(--card); }
+#map .edge { fill: none; stroke: var(--edge); stroke-opacity: .35; }
+#map .ring { fill: none; stroke-width: 2.2; } #map .ring.o { stroke: var(--open); } #map .ring.c { stroke: var(--closed); }
+#map .nb { fill: var(--card); stroke-width: 2; } #map .pline { stroke: var(--line); stroke-width: 3; }
+#map .pc { fill: var(--person); }
+
+#map .xedge { fill: none; stroke: var(--edge); stroke-opacity: .55; stroke-dasharray: 3 4; }
+#map .hi { stroke: var(--edge-hi); stroke-opacity: .95; } #map .dim { opacity: .18; }
+#map g.n { cursor: pointer; } #map g.n:focus-visible { outline: 2px solid var(--edge-hi); }
+#map g.n.on .lbl { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) { #map g.n, #map path { transition: opacity .3s ease; }
+  #map g.n.fresh { animation: grow .6s ease; } @keyframes grow { from { opacity: 0; } to { opacity: 1; } } }
+#mappanel { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; font-size: 13.5px; }
+#mappanel h4 { margin: 10px 0 4px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: #6e6e73; }
+#mappanel .big { font-size: 16px; font-weight: 600; margin: 0 0 6px; } #mappanel .meta { display: flex; gap: 8px; align-items: center; }
+#mappanel .conn { display: flex; flex-wrap: wrap; gap: 6px; } #mappanel .conn button { font: inherit; font-size: 12.5px;
+  border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+#mappanel ul.mails { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; }
+#mappanel ul.mails li { padding: 3px 0; border-bottom: 1px solid #f0f0f2; }
+#map .nb.g-work { stroke: var(--g-work); } #map .nd.g-work { fill: var(--g-work); }
+#map .nb.g-money { stroke: var(--g-money); } #map .nd.g-money { fill: var(--g-money); }
+#map .nb.g-accounts { stroke: var(--g-accounts); } #map .nd.g-accounts { fill: var(--g-accounts); }
+#map .nb.g-tax { stroke: var(--g-tax); } #map .nd.g-tax { fill: var(--g-tax); }
+#map .nb.g-home { stroke: var(--g-home); } #map .nd.g-home { fill: var(--g-home); }
+#map .nb.g-refunds { stroke: var(--g-refunds); } #map .nd.g-refunds { fill: var(--g-refunds); }
+#map .nb.g-subs { stroke: var(--g-subs); } #map .nd.g-subs { fill: var(--g-subs); }
+#map .nb.g-unclaimed { stroke: var(--g-unclaimed); } #map .nd.g-unclaimed { fill: var(--g-unclaimed); }
+#map .nb.g-noise { stroke: var(--g-noise); } #map .nd.g-noise { fill: var(--g-noise); }
+
 #live { margin: 0 0 8px; } #live.live::before { content: ""; display: inline-block; width: 8px; height: 8px;
   border-radius: 50%; background: #2e7d32; margin-right: 6px; vertical-align: middle; }
 #live.ended { font-size: 1.2em; font-weight: 600; }
