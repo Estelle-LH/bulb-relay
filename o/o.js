@@ -15,8 +15,20 @@
     return new Promise(function (ok) { document.addEventListener("visibilitychange", function f() {
       if (!document.hidden) { document.removeEventListener("visibilitychange", f); ok(); } }); }); }
   function ask(part) { return real(api + "?c=" + encodeURIComponent(code) + "&part=" + part, {cache: "no-store"}); }
+  var srvMeta = document.querySelector('meta[name="bulb-server-office"]');
+  var srv = srvMeta ? srvMeta.content : "", src = "";
+  function fromServer(part) {
+    return visible().then(function () {
+      return real(srv + "/" + encodeURIComponent(code) + "/" + part + ".json", {cache: "no-store"}); })
+      .then(function (r) {
+        if (r.status === 404) { if (src === "server") return ended(); src = "relay"; return read(part); }
+        if (!r.ok) throw new Error("server");
+        src = "server";
+        return r.text().then(function (t) { at = Date.now(); live();
+          return new Response(t, {headers: {"Content-Type": "application/json"}}); }); }); }
   function read(part) {
     if (over || !api || !/^[A-Za-z0-9_-]{22}$/.test(code)) return ended();
+    if (srv && src !== "relay") return fromServer(part);
     return visible().then(function () { return ask("hash"); }).then(function (r) {
       if (r.status === 404) return ended();
       if (!r.ok) throw new Error("relay");
