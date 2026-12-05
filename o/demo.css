@@ -88,6 +88,8 @@ ul.rows li { border-bottom: 1px solid var(--line); padding-bottom: 6px; font-siz
 #map .nb.g-unclaimed { stroke: var(--g-unclaimed); } #map .nd.g-unclaimed { fill: var(--g-unclaimed); }
 #map .nb.g-noise { stroke: var(--g-noise); } #map .nd.g-noise { fill: var(--g-noise); }
 
+.demo-page h1.brand { display: flex; align-items: center; gap: 8px; } .demo-page h1.brand svg { width: 28px; height: 28px;
+  flex: none; }
 #live { margin: 0 0 8px; } #live.live::before { content: ""; display: inline-block; width: 8px; height: 8px;
   border-radius: 50%; background: #2e7d32; margin-right: 6px; vertical-align: middle; }
 #live.ended { font-size: 1.2em; font-weight: 600; }
